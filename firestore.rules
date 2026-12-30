@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 학습 체크 룸 문서만 접근 허용. URL을 아는 누구나 체크를 읽고 수정할 수 있으므로
+    // 공유 링크를 신뢰하는 소규모 그룹에만 사용하세요. 민감한 정보는 저장하지 마세요.
+    match /studyRooms/{roomId} {
+      allow read, write: if roomId == 'ppeum-study-2026-2027';
+    }
+  }
+}
